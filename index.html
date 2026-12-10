@@ -89,48 +89,6 @@
     transition: color 0.3s, border-color 0.3s;
   }
 
-  /* ── FIXED NAV ── */
-  #site-nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 1000;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 2.5rem;
-    background: rgba(4,8,10,0.85);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(29,179,58,0.12);
-  }
-
-  #site-nav .nav-name {
-    font-family: 'Oswald', sans-serif;
-    font-weight: 400;
-    font-size: 0.75rem;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: var(--bone);
-    text-decoration: none;
-  }
-
-  #site-nav .nav-links {
-    display: flex;
-    gap: 1.8rem;
-  }
-
-  #site-nav .nav-links a {
-    font-family: 'Oswald', sans-serif;
-    font-weight: 300;
-    font-size: 0.62rem;
-    letter-spacing: 0.42em;
-    text-transform: uppercase;
-    color: var(--ash);
-    text-decoration: none;
-    padding-bottom: 3px;
-    border-bottom: 1px solid transparent;
-    transition: color 0.3s, border-color 0.3s;
-  }
-
   #site-nav .nav-links a:hover { color: var(--green-bright); border-color: var(--green); }
 
   /* Hamburger */
@@ -605,6 +563,7 @@
   }
 
   .cta-link:hover { color: var(--green-bright); border-color: var(--green); }
+  .cta-download { border-color: var(--green); color: var(--green-bright); }
   .cta-link:hover::before { transform: translateX(0); }
 
   .cd-art {
@@ -948,6 +907,7 @@
   <span class="nav-name">Sons of Greenwich</span>
   <div class="nav-links">
     <a href="#shows">Shows</a>
+    <a href="#epk">EPK</a>
     <a href="https://sonsofgreenwich.bandcamp.com/" target="_blank">Bandcamp</a>
     <a href="https://www.instagram.com/sonsofgreenwich/" target="_blank">Instagram</a>
     <a href="https://youtube.com/@greenwichdoom" target="_blank">YouTube</a>
@@ -961,6 +921,7 @@
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobile-menu">
   <a href="#shows" onclick="toggleMenu()">Shows</a>
+  <a href="#epk" onclick="toggleMenu()">EPK</a>
   <a href="https://sonsofgreenwich.bandcamp.com/" target="_blank" onclick="toggleMenu()">Bandcamp</a>
   <a href="https://www.instagram.com/sonsofgreenwich/" target="_blank" onclick="toggleMenu()">Instagram</a>
   <a href="https://youtube.com/@greenwichdoom" target="_blank" onclick="toggleMenu()">YouTube</a>
@@ -1074,6 +1035,7 @@
           Fuzz-drenched doom rooted in 70s hard rock and psychedelia, built on massive riffs and immersive atmosphere. Available for booking throughout the Northeast and beyond.
         </p>
         <div class="links-cluster">
+          <a class="cta-link cta-download" href="Sons%20of%20Greenwich%20EPK%20-%20Full.pdf" target="_blank" rel="noopener" download>Download EPK (PDF)</a>
           <a class="cta-link" href="https://sonsofgreenwich.bandcamp.com/" target="_blank">Bandcamp</a>
           <a class="cta-link" href="https://www.instagram.com/sonsofgreenwich/" target="_blank">Instagram</a>
           <a class="cta-link" href="https://youtube.com/@greenwichdoom" target="_blank">YouTube</a>
@@ -1141,7 +1103,19 @@
     });
 </script>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
   function toggleMenu() {
     document.getElementById('hamburger').classList.toggle('open');
-    documen
+    document.getElementById('mobile-menu').classList.toggle('open');
+    document.body.style.overflow = document.getElementById('mobile-menu').classList.contains('open') ? 'hidden' : '';
+  }
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
